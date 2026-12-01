@@ -5,7 +5,8 @@ Usage:
       --title "I almost burned out" --label "MY SHOW · S2E1 · JANE" \
       --out clip.mp4 --work /tmp/work [--fixes fixes.json] [--show podcast.json]
 
---fixes: {"wrong": "right"} map that corrects Whisper mistakes; "" deletes the word.
+--fixes: {"wrong": "right"} map that corrects Whisper mistakes; "" deletes. Keys may span several words
+         ("gülümse onun da": "günün sonunda"); matching ignores case and trailing punctuation.
 Colors, fonts and language come from podcast.json (found by walking up from the current folder).
 Captions are drawn with Pillow, so ffmpeg does not need libass or freetype.
 """
@@ -18,7 +19,7 @@ import sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import colors, font_path, load_show, upper  # noqa: E402
+from common import apply_fixes, colors, font_path, load_show, upper  # noqa: E402
 
 W, H = 1080, 1920
 
@@ -40,10 +41,8 @@ fixes = json.load(open(args.fixes)) if args.fixes else {}
 
 def load_words():
     words = []
-    for w in json.load(open(args.words)):
-        t = fixes.get(w["w"], w["w"])
-        if not t:
-            continue
+    for w in apply_fixes(json.load(open(args.words)), fixes):
+        t = w["w"]
         # Whisper splits suffixes and punctuation off as separate words ("data center 'larda", "5 -10")
         if words and (t[0] in "'’-" or t in ".,?!"):
             words[-1]["w"] += t

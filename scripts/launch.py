@@ -19,7 +19,7 @@ Without music the quotes play over silence.
 
 The "audio" step writes words.json next to config.json: per quote, a list of ["word", start, end]
 (montage time, Whisper output). Edit it before the video step: fix wrong words, prefix key words
-with "*" (accent color), add "|" to start a new page in long quotes.
+with "*" (accent color), start a new page in long quotes with a "|" entry or a "|" prefix ("|*word").
 """
 import json
 import os
@@ -28,7 +28,8 @@ import sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import colors, ensure_sweep, ff, font_path, load_show, transcribe, upper  # noqa: E402
+from common import (colors, drop_quiet_words, ensure_sweep, ff, font_path, load_pcm, load_show,  # noqa: E402
+                    transcribe, upper, word_list)
 
 LEAD, GAP, BED, UP = 3.8, 0.6, 0.2, 0.85   # intro card length, gap between quotes, music under speech / between
 END_CARD, FADE = 4.8, 1.8                  # end card length, music fade-out
@@ -131,7 +132,8 @@ def build_audio():
     # Transcribe the speech-only track: over the full-volume intro music Whisper hears
     # "no speech" for the first window and drops the opening quotes.
     _, segs = transcribe(f"{WORK}/speech.wav", LANG, words=True)
-    ws = [(w["w"], w["s"], w["e"]) for s in segs for w in s["words"]]
+    pcm, rate = load_pcm(f"{WORK}/speech.wav")
+    ws = [(w["w"], w["s"], w["e"]) for w in drop_quiet_words(word_list(segs), pcm, rate)]
     # Whisper can place words early at quote starts; assign each word to the quote nearest its midpoint
     draft = [[] for _ in timeline]
     for w, s, e in ws:
@@ -258,11 +260,13 @@ def render(fmt):
     for clip in json.load(open(WORDS)):
         pages, cur = [], []
         for w in clip:
-            if w == "|":
+            if w == "|" or (w[0].startswith("|") and cur):   # "|" alone, or "|word" / "|*word"
                 pages.append(cur)
                 cur = []
-            else:
-                cur.append((up(w[0].lstrip("*")), w[1], w[2], w[0].startswith("*")))
+            if w == "|":
+                continue
+            word = w[0].lstrip("|")
+            cur.append((up(word.lstrip("*")), w[1], w[2], word.startswith("*")))
         pages.append(cur)
         pages = [pg for pg in pages if pg]
         for pi, page in enumerate(pages):

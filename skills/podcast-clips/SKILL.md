@@ -45,7 +45,7 @@ Reuse `*-transcript.txt` in the episode folder if `podcast-episode` made one. Ot
 
 Read the whole transcript. Pick 8-10 moments, each 25-33 s, understandable on its own, grabbing attention in the first 2 seconds. Prefer personal confessions and stories, bold claims, concrete numbers, strong closing lines. Skip the opening small talk, "we'll get to that" transitions, and anything that needs context.
 
-Start and end on sentence boundaries, with 0.5 s of lead-in. Write `<scratch>/clips.txt`:
+Aim for sentence boundaries; times within a few seconds are enough, `cut.py` moves each edge onto the nearest clean sentence start / end. Write `<scratch>/clips.txt`:
 
 ```text
 00:39:19.5|00:39:51|08-burnout-at-night
@@ -59,13 +59,15 @@ Names: `NN-short-slug`, ASCII only.
 mkdir -p clips && <python> -I <scripts>/cut.py <episode> <scratch>/clips.txt clips
 ```
 
-Check each clip's START/END text. If a clip starts or ends mid-word, includes the tail of the previous sentence, or cuts a sentence short, shift that line 0.5-2 s and re-cut just that clip (append names: `... clips 03-x 07-y`). Repeat until clean. Transcript timestamps drift by a few seconds, so never skip this step.
+`cut.py` transcribes a few seconds around each cut and snaps the edges: a clip never opens with the tail of the previous sentence and lets the last sentence finish (start moves up to 4 s later or 0.5 s earlier, end up to 4 s later or 2.5 s earlier to a full stop). `snapped:` lines show where it moved, as `START|END` you can copy back into clips.txt. Words Whisper invents over silence are dropped.
+
+Still read each clip's START/END text: snapping follows punctuation and pauses, not meaning. A `CHECK:` line means no sentence break was close, so that edge was cut at the nearest word; fix those, and any clip that opens or closes on a weak or out-of-context sentence, by editing its line and re-cutting just that clip (append names: `... clips 03-x 07-y`). `--exact` (before the episode argument) cuts at the given times without snapping.
 
 Show a table: `# | file | length | topic (one line)`, recommend the strongest 3-4, and ask which to render.
 
 ## 5. Render videos
 
-For each chosen clip write a short, punchy title: aim for one line (~25 characters), never more than ~35 (two lines). A claim or question beats a summary ("AI içerik = saygısızlık?", not "Yapay zekayla yazılan içerik hakkında"); take it from the clip's own words. Read the clip's `.json` and put Whisper mistakes (names, technical terms, nonsense words) into `<scratch>/fixes.json`: `{"wrong": "right", "filler.": ""}`. Mention corrections you're unsure about.
+For each chosen clip write a short, punchy title: aim for one line (~25 characters), never more than ~35 (two lines). A claim or question beats a summary ("AI içerik = saygısızlık?", not "Yapay zekayla yazılan içerik hakkında"); take it from the clip's own words. Read the clip's `.json` and put Whisper mistakes (names, technical terms, nonsense words) into `<scratch>/fixes.json`: `{"wrong": "right", "filler": "", "several wrong words": "right words"}`. Keys may span several words, matching ignores case and trailing punctuation, and the sentence punctuation is kept. Mention corrections you're unsure about.
 
 Label: `<Show name> · <episode label> · <Guest full name>` (the script capitalizes it), episode label from `podcast.json`'s `episode_label` with season/episode taken from the folder name (`s02e01-jane` → `S2E1`) or asked.
 

@@ -74,7 +74,7 @@ The skills tell Claude the editorial part: which moments are worth clipping, whe
 | Script | Purpose |
 |---|---|
 | `transcribe.py` | Timestamped transcript, optional word timings |
-| `cut.py` | Cut clips from a list, transcribe each, print start/end text for boundary checks |
+| `cut.py` | Cut clips from a list, snap each edge to a clean sentence start/end, drop words invented over silence, print start/end text |
 | `levels.py` | RMS levels around cut points, to cut in silence |
 | `render_clip.py` | 9:16 clip video with captions |
 | `launch.py` | Launch montage audio, then 4:5 / 9:16 / story video |

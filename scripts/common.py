@@ -145,7 +145,8 @@ def transcribe(path, language=None, words=False, model=None):
 # Lines Whisper invents over silence or music (it learned them from subtitle credits).
 HALLUCINATIONS = re.compile(
     r"altyazı\s*m\.?\s*k\.?|abone olmayı unutmayın|subtitles? by|thanks? for watching|"
-    r"please subscribe|untertitel|sous-titres|amara\.org|izlediğiniz için teşekkürler",
+    r"please subscribe|thank you for watching|untertitel|sous-titres|amara\.org|"
+    r"izlediğiniz için teşekkür|bizi izlediğiniz için",
     re.IGNORECASE)
 
 
@@ -166,6 +167,66 @@ def clean_segments(segs):
 
 def word_list(segments):
     return [w for s in segments for w in s["words"]]
+
+
+def load_pcm(path, rate=16000):
+    """Mono float samples of an audio file (for level checks)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-ac", "1", "-ar", str(rate),
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768, rate
+
+
+def drop_quiet_words(words, pcm, rate, below=25.0):
+    """Remove words spoken over near-silence: Whisper invents them at clip edges and over pauses.
+
+    A word is dropped when its level is `below` dB under the median word level of the clip.
+    """
+    import numpy as np
+    if len(words) < 4:
+        return words
+
+    def db(w):
+        a = pcm[int(w["s"] * rate):max(int(w["e"] * rate), int(w["s"] * rate) + 1)]
+        return 20 * np.log10(np.sqrt(np.mean(a ** 2)) + 1e-9) if len(a) else -120.0
+
+    levels = [db(w) for w in words]
+    floor = float(np.median(levels)) - below
+    return [w for w, lv in zip(words, levels) if lv >= floor]
+
+
+PUNCT = ".,?!…"
+
+
+def apply_fixes(words, fixes):
+    """Apply a {"wrong": "right"} map to [{"w","s","e"}] words.
+
+    Keys may span several words ("gülümse onun da": "günün sonunda"); the replacement takes over their
+    time span. An empty value deletes. Matching ignores case and trailing punctuation.
+    """
+    def norm(t):
+        return t.lower().strip(PUNCT + "\"'")
+
+    rules = sorted(((k.split(), v.split()) for k, v in fixes.items()), key=lambda r: -len(r[0]))
+    out, i = [], 0
+    while i < len(words):
+        for old, new in rules:
+            n = len(old)
+            if n and [norm(w["w"]) for w in words[i:i + n]] == [norm(o) for o in old]:
+                s, e = words[i]["s"], words[i + n - 1]["e"]
+                last = words[i + n - 1]["w"]
+                tail = last[len(last.rstrip(PUNCT)):]
+                if new and tail and not old[-1].endswith(tuple(PUNCT)) and not new[-1].endswith(tuple(PUNCT)):
+                    new = new[:-1] + [new[-1] + tail]   # keep the transcript's sentence punctuation
+                step = (e - s) / max(len(new), 1)
+                out += [{"w": t, "s": round(s + k * step, 2), "e": round(s + (k + 1) * step, 2)}
+                        for k, t in enumerate(new)]
+                i += n
+                break
+        else:
+            out.append(words[i])
+            i += 1
+    return out
 
 
 # ------------------------------------------------------------------ ffmpeg

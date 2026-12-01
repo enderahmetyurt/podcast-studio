@@ -71,7 +71,7 @@ Send the audio to the user with a table (quote, source, length) and the splice p
 The audio step writes `words.json` next to the config: per quote, a list of `["word", start, end]`. Edit it before the video:
 - Fix Whisper mistakes (names, technical terms). Merge split words; add missing words using neighboring times.
 - Prefix 1-2 key words per quote with `*` (accent color).
-- In long quotes (10+ words) insert `"|"` at a sentence break to start a new page.
+- In long quotes (10+ words) start a new page at a sentence break: add a `"|"` entry or prefix the word (`["|*nesli", 21.2, 21.8]`).
 - End a cut-off sentence with `…`.
 
 ## 4. Video
