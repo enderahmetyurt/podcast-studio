@@ -2,6 +2,16 @@
 
 All notable changes to podcast-studio are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-09
+
+### New: `/podcast-edit`
+
+- Joins several raw recordings into one, in the order you give. Each file gets one fixed gain to -16 LUFS first, so takes recorded at different gains match without pumping up room noise (`--no-level` to skip).
+- `--tracks` mixes per-speaker tracks from remote recording tools (Riverside, Zencastr...) on top of each other instead, and labels each transcript line with the speaker.
+- Writes a word-timed transcript with markers for pauses, file boundaries and stretches of audio Whisper did not transcribe, which are often botched takes. `hints.txt` lists lines that restart a line shortly before them.
+- Claude reads the transcript and proposes cuts for retakes, false starts and spoken cues like "let me say that again". `--dry-run` shows each cut with the removed words and the words on both sides of the join, and nothing is cut until you approve.
+- Render snaps every cut edge to the quietest point of the word gap, never into a word, and fades each join so there are no clicks. Pauses over `--max-pause` (1.2 s) are shortened to `--keep-pause` (0.6 s). A cut from the very start (noise before the first word) leaves 0.3 s of silence so the mix's fade-in doesn't eat the first word. The joined `raw.wav` is never changed, so you can edit `cuts.txt` and render again.
+
 ## [0.2.0] - 2026-12-01
 
 ### Cleaner clip cuts
@@ -60,5 +70,6 @@ First release of **podcast-studio**, a set of podcast production skills for [Cla
 /plugin install podcast-studio@podcast-studio
 ```
 
+[0.3.0]: https://github.com/enderahmetyurt/podcast-studio/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/enderahmetyurt/podcast-studio/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/enderahmetyurt/podcast-studio/releases/tag/v0.1.0

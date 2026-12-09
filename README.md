@@ -6,6 +6,7 @@
 
 Podcast production skills for [Claude Code](https://claude.com/claude-code). Drop in a recording, get back:
 
+- a **clean recording** from raw takes: several files joined, retakes, false starts and long pauses cut, every cut approved by you
 - a **transcript**, an **episode description** in your own show-notes format, title ideas and chapters
 - the **final episode mix**: spoken intro over theme music, the episode, outro, all loudness-normalized
 - **short vertical clips** (9:16) of the best moments, with cover, title, waveform and word-by-word captions
@@ -38,6 +39,7 @@ Claude asks about your show (name, language, links, colors, logo, music, a past 
 
 | Command | What it does |
 |---|---|
+| `/podcast-edit take1.wav take2.wav` | Joins raw takes (or mixes per-speaker tracks), proposes cuts for retakes and false starts, shortens long pauses, renders one clean WAV |
 | `/podcast-episode recording.mp3 intro.m4a` | Transcript, description, chapters, final mix |
 | `/podcast-clips recording.mp3 cover.png jane` | Picks 8-10 moments, you choose, it renders captioned 9:16 clips + copy |
 | `/podcast-clips copy clips/ jane` | Copy only, for clips you already have |
@@ -75,6 +77,7 @@ The skills tell Claude the editorial part: which moments are worth clipping, whe
 |---|---|
 | `transcribe.py` | Timestamped transcript, optional word timings |
 | `cut.py` | Cut clips from a list, snap each edge to a clean sentence start/end, drop words invented over silence, print start/end text |
+| `edit.py` | Join raw recordings, word-timed transcript with pause and retake hints, render cuts with silence-snapped, click-free joins |
 | `levels.py` | RMS levels around cut points, to cut in silence |
 | `render_clip.py` | 9:16 clip video with captions |
 | `launch.py` | Launch montage audio, then 4:5 / 9:16 / story video |

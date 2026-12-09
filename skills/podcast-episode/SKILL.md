@@ -82,4 +82,5 @@ When done, send the file to the user and list the transition times the script pr
 
 - zsh treats `$VAR[...]` and `$VAR:a` as modifiers; write `${VAR}` inside ffmpeg filters.
 - Don't dump the raw transcript in chat; show the description and notes.
+- Raw takes with retakes or several files? Run `/podcast-edit` first and use its output as the recording.
 - Next: `/podcast-clips` for short clips, `/podcast-launch` for the launch-day montage.
