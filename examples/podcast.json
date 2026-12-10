@@ -27,6 +27,8 @@
     "outro": "assets/outro.mp3",
     "launch_music": "assets/launch.mp3",
     "launch_music_offset": 0,
+    "clip_music": null,
+    "clip_music_level": 0.12,
     "sweep": null
   },
   "description": {

@@ -67,7 +67,7 @@ def load_show(path=None):
     for k in ("logo", "font_black", "font_heavy"):
         brand[k] = resolve(brand.get(k))
     audio = show.setdefault("audio", {})
-    for k in ("theme_music", "outro", "launch_music", "sweep"):
+    for k in ("theme_music", "outro", "launch_music", "clip_music", "sweep"):
         audio[k] = resolve(audio.get(k))
     show.setdefault("language", "auto")
     return show

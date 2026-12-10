@@ -2,6 +2,14 @@
 
 All notable changes to podcast-studio are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-10
+
+### Background music for clips
+
+- `render_clip.py` can put music under a clip's speech: `audio.clip_music` in `podcast.json`, or `--music <file>` for one clip (`--music none` turns it off).
+- The music is normalized, then played at `--music-level` (default 0.12, about 18 dB under the voice), fades in and out, and loops if the clip is longer than the track. The waveform still follows the voice only.
+- Each clip starts at a different point of the track, stepped by its number, so a run of reels doesn't open on the same bars. `--music-offset <seconds>` fixes the start.
+
 ## [0.3.0] - 2026-12-09
 
 ### New: `/podcast-edit`
@@ -70,6 +78,7 @@ First release of **podcast-studio**, a set of podcast production skills for [Cla
 /plugin install podcast-studio@podcast-studio
 ```
 
+[0.4.0]: https://github.com/enderahmetyurt/podcast-studio/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/enderahmetyurt/podcast-studio/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/enderahmetyurt/podcast-studio/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/enderahmetyurt/podcast-studio/releases/tag/v0.1.0

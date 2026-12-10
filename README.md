@@ -41,7 +41,7 @@ Claude asks about your show (name, language, links, colors, logo, music, a past 
 |---|---|
 | `/podcast-edit take1.wav take2.wav` | Joins raw takes (or mixes per-speaker tracks), proposes cuts for retakes and false starts, shortens long pauses, renders one clean WAV |
 | `/podcast-episode recording.mp3 intro.m4a` | Transcript, description, chapters, final mix |
-| `/podcast-clips recording.mp3 cover.png jane` | Picks 8-10 moments, you choose, it renders captioned 9:16 clips + copy |
+| `/podcast-clips recording.mp3 cover.png jane` | Picks 8-10 moments, you choose, it renders captioned 9:16 clips (optional background music) + copy |
 | `/podcast-clips copy clips/ jane` | Copy only, for clips you already have |
 | `/podcast-launch .` | Launch-day montage video in 4:5 and 9:16 + copy for every platform |
 
@@ -79,7 +79,7 @@ The skills tell Claude the editorial part: which moments are worth clipping, whe
 | `cut.py` | Cut clips from a list, snap each edge to a clean sentence start/end, drop words invented over silence, print start/end text |
 | `edit.py` | Join raw recordings, word-timed transcript with pause and retake hints, render cuts with silence-snapped, click-free joins |
 | `levels.py` | RMS levels around cut points, to cut in silence |
-| `render_clip.py` | 9:16 clip video with captions |
+| `render_clip.py` | 9:16 clip video with captions, optional background music under the speech |
 | `launch.py` | Launch montage audio, then 4:5 / 9:16 / story video |
 | `mix.sh` | Intro + theme music + episode + outro |
 

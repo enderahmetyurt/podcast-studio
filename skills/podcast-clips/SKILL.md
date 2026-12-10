@@ -78,6 +78,8 @@ mkdir -p clips/video && <python> -I <scripts>/render_clip.py \
   --out clips/video/<name>.mp4 --work <scratch>/w_<name>
 ```
 
+Background music: if `podcast.json` sets `audio.clip_music`, every clip gets it under the speech (level `audio.clip_music_level`, default 0.12). Without it, clips have no music and you don't bring it up; only when the user asks for music, pass `--music <file>` and, to change the level, `--music-level 0.08`-`0.2`. `--music none` turns it off. Each clip starts at a different point of the track, picked from its number; `--music-offset <seconds>` fixes it. Remind the user to use music they have the rights to: platforms mute or block tracks they recognize. You cannot hear the result, so tell them to check the balance on the sample video, and adjust the level if the music fights the voice.
+
 Check your own work: grab the frame at 8 s from each video and tile them, then look for title overflow and caption legibility:
 
 ```bash

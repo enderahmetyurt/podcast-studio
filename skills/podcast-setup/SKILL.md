@@ -39,7 +39,7 @@ Ask in one or two short rounds, not field by field. Only `name` and `language` a
 - Social handles: Instagram, X, YouTube, LinkedIn page, TikTok
 - Episode label format, default `S{season}E{episode}`
 - Brand: logo file (PNG with transparent background works best), 4 colors (`accent`, `secondary`, `highlight`, `dark`; offer the defaults), optional bold fonts (`font_black`, `font_heavy`; without them a system bold font is used)
-- Audio: theme music for the intro, outro sting, music for launch-day montages (+ start offset in seconds), optional whoosh effect. Remind the user to use music they have the rights to.
+- Audio: theme music for the intro, outro sting, music for launch-day montages (+ start offset in seconds), optional background music for clips (`clip_music`, + `clip_music_level`, default 0.12), optional whoosh effect. Remind the user to use music they have the rights to.
 - Description: ask for one or two past episode descriptions (paste or file). Derive `description.template` and `description.footer` (the fixed contact block) from them, so new descriptions match their format. If they have none, use the default structure in `examples/podcast.json`.
 
 Copy asset files the user points to into `assets/` and reference them with relative paths.
