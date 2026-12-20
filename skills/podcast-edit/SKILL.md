@@ -53,10 +53,13 @@ Read all of `transcript.txt` and `hints.txt`. Lines look like `[03:12.4-03:15.9]
 Look for:
 - **Retakes**: a sentence that starts again. Keep the last, complete take; cut from the start of the first take to the start of the last one. `hints.txt` lists lines that open with the same three words as a line shortly before; check each, they are hints, not decisions.
 - **Spoken retake cues**: "let me say that again", "sorry, again", "cut that", "from the top", and in Turkish "bir daha alayım", "baştan alıyorum", "pardon", "kes bunu", "tekrar". Cut the cue together with the failed take before it.
+- **Countdowns and notes to self**: a countdown before a fresh take ("3, 2, 1", "üç, iki, bir") and the speaker talking to themself about where to restart ("from the second paragraph", "okay, again from here", "baştan hatta şey yapayım", "ikinci paragraftan alayım"). They mark the start of the take that follows: cut from the start of the failed take through the countdown, up to the first word of the new take.
 - **False starts**: a sentence abandoned after a few words and restarted differently.
 - **Off-mic or off-topic bits** the speaker clearly did not mean to keep ("is it recording?", talk with someone in the room).
 
 With two or more speakers, also look for: a pre-show or post-show chat ("are we recording?", "I'll stop it now") at the very start or end, and technical breaks ("you froze", "can you hear me?") with the repeat that follows. Never cut one speaker's reply without the question it answers, or the other way round.
+
+**Read from a script?** Intros, ad reads and solo segments are often read from a text. If the user gave one, or the folder has one (`ls *.md *.txt`: names with `intro`, `script`, `metin`, `ad`, `reklam`), read it and line it up with the transcript. Where a sentence was read twice, keep the take that matches the script; a take that drops or swaps words is the failed one even if it comes last. Spoken words that are not in the script (cues, countdowns, notes to self) are cut candidates. Don't cut a take only because it differs slightly from the script: speakers rephrase on purpose. List it as a question.
 
 Do not cut content just because it is long, a tangent, or a joke, and do not tidy single fillers ("um", "yani"); that changes the speaker's voice. Only remove what was meant to be redone. When unsure, list it as a question, not a cut.
 
@@ -81,6 +84,8 @@ Pause defaults: pauses over `--max-pause 1.2` s become `--keep-pause 0.6` s. For
 Send the file to the user and list the join times (`joins at MM:SS.s in the edit`) so they can listen to each one. Say plainly that you cannot listen to audio: joins need a listen, and a cut that sounds wrong is fixed by editing `cuts.txt` and rendering again (`raw.wav` is never changed).
 
 Optional check: transcribe the output (`<scripts>/transcribe.py <out.wav> edited.txt`) and read it for doubled or missing sentences at the joins.
+
+When there is a script, this check is not optional: transcribe the output and compare it with the script sentence by sentence. Report sentences that are missing, read twice, or read with different words (e.g. script "kullandıracağımızı", audio "kullanacağını"), with their time in the edit. Whisper misspells names and brand words ("Alas" for "Alaz"); don't report those as reading mistakes. A sentence missing from every take can't be fixed by cutting: tell the user which lines to record again.
 
 ## Notes
 

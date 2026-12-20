@@ -2,6 +2,13 @@
 
 All notable changes to podcast-studio are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### `/podcast-edit` for scripted reads
+
+- Countdowns ("3, 2, 1") and notes to self before a fresh take ("from the second paragraph") are now listed as retake cues, cut together with the failed take before them.
+- When the recording was read from a script (an intro, an ad read), the skill uses the script to pick the right take, and after the render compares the edit with it sentence by sentence: missing, doubled or misread sentences are reported with their time, and lines missing from every take are flagged for re-recording.
+
 ## [0.4.0] - 2026-12-10
 
 ### Background music for clips
