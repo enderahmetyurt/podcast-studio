@@ -2,7 +2,7 @@
 
 All notable changes to podcast-studio are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-20
 
 ### `/podcast-edit` for scripted reads
 

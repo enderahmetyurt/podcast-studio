@@ -39,7 +39,7 @@ Claude asks about your show (name, language, links, colors, logo, music, a past 
 
 | Command | What it does |
 |---|---|
-| `/podcast-edit take1.wav take2.wav` | Joins raw takes (or mixes per-speaker tracks), proposes cuts for retakes and false starts, shortens long pauses, renders one clean WAV |
+| `/podcast-edit take1.wav take2.wav` | Joins raw takes (or mixes per-speaker tracks), proposes cuts for retakes and false starts, shortens long pauses, renders one clean WAV; checks scripted reads (intros, ad reads) against the script |
 | `/podcast-episode recording.mp3 intro.m4a` | Transcript, description, chapters, final mix |
 | `/podcast-clips recording.mp3 cover.png jane` | Picks 8-10 moments, you choose, it renders captioned 9:16 clips (optional background music) + copy |
 | `/podcast-clips copy clips/ jane` | Copy only, for clips you already have |
