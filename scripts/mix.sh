@@ -12,7 +12,7 @@
 #   last OUTRO_OVERLAP s  outro fades in over the end of the episode
 # Everything is normalized to LOUDNESS LUFS; output is 44.1 kHz stereo 192k MP3.
 #
-# MUSIC is required. OUTRO is optional (omit for no outro).
+# MUSIC is required and loops if it ends before the fade-out does. OUTRO is optional (omit for no outro).
 # Pass "-" as the intro to skip the spoken intro: the music plays MUSIC_LEAD s, then fades under the episode.
 
 set -euo pipefail
@@ -68,7 +68,7 @@ DROP="$(calc "1 - $BED_LEVEL")"
 VOL="if(lt(t,${DUCK_START}),1,if(lt(t,${DUCK_END}),1-(t-${DUCK_START})/2*${DROP},if(lt(t,${INTRO_END}),${BED_LEVEL},if(lt(t,${RISE_END}),${BED_LEVEL}+(t-${INTRO_END})/1.5*${DROP},1))))"
 
 echo "1/3 Intro + music..."
-ffmpeg -hide_banner -v error -y -i "$INTRO" -i "$MUSIC" -filter_complex "
+ffmpeg -hide_banner -v error -y -i "$INTRO" -stream_loop -1 -i "$MUSIC" -filter_complex "
 [0:a]aresample=44100,aformat=channel_layouts=stereo,${NORM},adelay=$(ms "$MUSIC_LEAD"):all=1,apad[voice];
 [1:a]atrim=0:${MUSIC_LEN},${NORM},aresample=44100,aformat=channel_layouts=stereo,volume='${VOL}':eval=frame,afade=t=out:st=${FADE_START}:d=${MUSIC_FADE}[music];
 [music][voice]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89,aresample=44100[mix]" \
