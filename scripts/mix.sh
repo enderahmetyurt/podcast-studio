@@ -17,6 +17,9 @@
 
 set -euo pipefail
 
+# bc and ffprobe use decimal points even when the caller uses a decimal comma.
+export LC_ALL=C
+
 MUSIC="${MUSIC:-}"
 OUTRO="${OUTRO:-}"
 MUSIC_LEAD="${MUSIC_LEAD:-6}"         # music before the intro voice (s)
